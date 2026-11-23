@@ -326,3 +326,59 @@
   color: #9ca3af;
   font-size: 0.85rem;
 }
+
+/* ---------- New Features & Responsiveness ---------- */
+
+/* Settings Panel */
+.settings-panel {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  margin-top: 1.5rem;
+}
+.settings-panel h2 { font-size: 1.15rem; margin-bottom: 1rem; }
+.category-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.tag { background: #e0e7ff; color: #4338ca; padding: 0.2rem 0.6rem; border-radius: 99px; font-size: 0.75rem; }
+
+/* Buttons */
+.btn-secondary { padding: 0.5rem 1rem; background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; border-radius: 8px; font-weight: 500; }
+.btn-secondary:hover { background: #e5e7eb; }
+.btn-edit { background: transparent; border: none; font-size: 1rem; cursor: pointer; }
+
+/* Budget Styling */
+.summary-card.over-budget { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+.budget-text { font-size: 0.75rem; opacity: 0.8; margin-top: 0.25rem; display: block; }
+
+/* ---------- RESPONSIVE DESIGN (Mobile Fixes) ---------- */
+@media (max-width: 768px) {
+  .app { padding: 1rem 0.5rem; }
+  .app-header { flex-direction: column; align-items: flex-start; text-align: left; }
+  .main-grid { grid-template-columns: 1fr; }
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; } /* Stacks Amount/Category inputs */
+  .list-controls { flex-direction: column; }
+  .list-controls select, .search-input { width: 100%; }
+  .expense-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .expense-actions { width: 100%; justify-content: space-between; }
+}
+
+/* ---------- DARK MODE ---------- */
+body.dark-mode { background: #111827; color: #f9fafb; }
+.dark-mode .app-header h1, .dark-mode .app-subtitle { color: #f9fafb; }
+.dark-mode .expense-form, .dark-mode .settings-panel, .dark-mode .expense-list-container, 
+.dark-mode .summary-card:not(.highlight):not(.over-budget), .dark-mode .category-chart { 
+  background: #1f2937; color: #f9fafb; box-shadow: 0 1px 3px rgba(0,0,0,0.3); 
+}
+.dark-mode .form-group input, .dark-mode .form-group select, .dark-mode .list-controls input, .dark-mode .list-controls select {
+  background: #374151; border-color: #4b5563; color: white;
+}
+.dark-mode .expense-item { border-bottom: 1px solid #374151; }
+.dark-mode .expense-item:hover { background: #374151; }
+.dark-mode .expense-title { color: #f3f4f6; }
+.dark-mode .expense-meta { color: #9ca3af; }
+.dark-mode .category-bar-track { background: #374151; }
+.dark-mode .app-footer { border-top-color: #374151; color: #6b7280; }
+.dark-mode .tag { background: #3730a3; color: #e0e7ff; }
+.dark-mode .btn-secondary { background: #374151; color: white; border-color: #4b5563; }
+.dark-mode .btn-secondary:hover { background: #4b5563; }

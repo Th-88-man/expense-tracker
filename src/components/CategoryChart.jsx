@@ -11,7 +11,7 @@ const COLORS = {
   Other: '#6b7280',
 };
 
-export default function CategoryChart({ expenses }) {
+export default function CategoryChart({ expenses, currency }) {
   const categoryData = useMemo(() => {
     const totals = expenses.reduce((acc, expense) => {
       acc[expense.category] = (acc[expense.category] || 0) + expense.amount;
@@ -39,7 +39,7 @@ export default function CategoryChart({ expenses }) {
           <div key={category} className="category-bar-row">
             <div className="category-bar-label">
               <span>{category}</span>
-              <span>{formatCurrency(amount)}</span>
+              <span>{formatCurrency(amount, currency)}</span>
             </div>
             <div className="category-bar-track">
               <div
@@ -55,4 +55,4 @@ export default function CategoryChart({ expenses }) {
       </div>
     </div>
   );
-}
+} 

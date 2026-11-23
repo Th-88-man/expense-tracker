@@ -1,47 +1,37 @@
 import { useMemo } from 'react';
-import { formatCurrency, getMonthName } from '../utils/formatters';
+import { formatCurrency, getMonthName, getYear } from '../utils/formatters';
 
-export default function Summary({ expenses }) {
+export default function Summary({ expenses, currency, monthlyBudget, annualBudget }) {
   const stats = useMemo(() => {
     const now = new Date();
     const currentMonth = now.getMonth();
     const currentYear = now.getFullYear();
 
-    const monthlyExpenses = expenses.filter((e) => {
+    let monthlyTotal = 0;
+    let annualTotal = 0;
+
+    expenses.forEach((e) => {
       const d = new Date(e.date);
-      return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+      if (d.getFullYear() === currentYear) {
+        annualTotal += e.amount;
+        if (d.getMonth() === currentMonth) monthlyTotal += e.amount;
+      }
     });
 
-    const total = expenses.reduce((sum, e) => sum + e.amount, 0);
-    const monthlyTotal = monthlyExpenses.reduce((sum, e) => sum + e.amount, 0);
-    const average = expenses.length > 0 ? total / expenses.length : 0;
-
-    return {
-      total,
-      monthlyTotal,
-      average,
-      count: expenses.length,
-      monthName: getMonthName(currentMonth),
-    };
+    return { monthlyTotal, annualTotal, monthName: getMonthName(currentMonth), year: getYear() };
   }, [expenses]);
 
   return (
     <div className="summary-grid">
-      <div className="summary-card highlight">
+      <div className={`summary-card ${monthlyBudget > 0 && stats.monthlyTotal > monthlyBudget ? 'over-budget' : 'highlight'}`}>
         <span className="summary-label">This Month ({stats.monthName})</span>
-        <span className="summary-value">{formatCurrency(stats.monthlyTotal)}</span>
+        <span className="summary-value">{formatCurrency(stats.monthlyTotal, currency)}</span>
+        {monthlyBudget > 0 && <span className="budget-text">Budget: {formatCurrency(monthlyBudget, currency)}</span>}
       </div>
-      <div className="summary-card">
-        <span className="summary-label">All Time Total</span>
-        <span className="summary-value">{formatCurrency(stats.total)}</span>
-      </div>
-      <div className="summary-card">
-        <span className="summary-label">Average per Expense</span>
-        <span className="summary-value">{formatCurrency(stats.average)}</span>
-      </div>
-      <div className="summary-card">
-        <span className="summary-label">Total Transactions</span>
-        <span className="summary-value">{stats.count}</span>
+      <div className={`summary-card ${annualBudget > 0 && stats.annualTotal > annualBudget ? 'over-budget' : ''}`}>
+        <span className="summary-label">This Year ({stats.year})</span>
+        <span className="summary-value">{formatCurrency(stats.annualTotal, currency)}</span>
+        {annualBudget > 0 && <span className="budget-text">Budget: {formatCurrency(annualBudget, currency)}</span>}
       </div>
     </div>
   );
